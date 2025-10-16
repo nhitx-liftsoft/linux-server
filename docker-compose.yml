@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  linux-server:
+    build: .
+    container_name: linux-server
+    restart: unless-stopped
+    ports:
+      - "2222:22"   # map port 22 trong container ra port 2222 của máy local
+    volumes:
+      - ./data:/home/dev/data  # thư mục chia sẻ giữa host và container
+    tty: true
